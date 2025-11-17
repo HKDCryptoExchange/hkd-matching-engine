@@ -1,0 +1,273 @@
+# Peak Pilot Core Engine 性能测试配置文件
+
+[general]
+# 测试名称
+test_name = "Peak Pilot Core Engine Performance Test"
+# 测试版本
+test_version = "1.0.0"
+# 测试环境
+test_environment = "development"
+# 测试描述
+test_description = "Comprehensive performance testing for Peak Pilot Core Engine"
+
+[server]
+# 服务器配置
+host = "localhost"
+port = 8080
+# 协议
+protocol = "http"
+# 超时设置
+timeout_seconds = 30
+# 连接池大小
+connection_pool_size = 100
+
+[benchmarks]
+# 基准测试配置
+[benchmarks.memory]
+# 内存分配测试
+iterations = 10000
+chunk_sizes = [64, 128, 256, 512, 1024, 2048, 4096, 8192]
+pool_sizes = [1024, 4096, 16384, 65536]
+
+[benchmarks.order]
+# 订单处理测试
+iterations = 10000
+order_types = ["LIMIT", "MARKET", "STOP_LIMIT", "STOP_MARKET"]
+symbols = ["BTCUSDT", "ETHUSDT", "ADAUSDT", "DOTUSDT"]
+sides = ["BUY", "SELL"]
+
+[benchmarks.matching]
+# 订单匹配测试
+iterations = 5000
+matching_scenarios = ["exact_match", "partial_match", "no_match"]
+price_levels = [10, 50, 100, 500, 1000]
+
+[benchmarks.network]
+# 网络性能测试
+iterations = 10000
+packet_sizes = [64, 128, 256, 512, 1024, 2048, 4096]
+concurrent_connections = [10, 50, 100, 200, 500]
+
+[benchmarks.database]
+# 数据库性能测试
+iterations = 5000
+query_types = ["SELECT", "INSERT", "UPDATE", "DELETE"]
+batch_sizes = [1, 10, 100, 1000, 10000]
+
+[load_tests]
+# 负载测试配置
+[load_tests.normal]
+# 正常负载测试
+duration_seconds = 300
+concurrent_users = 50
+ramp_up_seconds = 30
+ramp_down_seconds = 30
+
+[load_tests.peak]
+# 峰值负载测试
+duration_seconds = 600
+concurrent_users = 100
+ramp_up_seconds = 60
+ramp_down_seconds = 60
+
+[load_tests.stress]
+# 压力测试
+duration_seconds = 900
+concurrent_users = 200
+ramp_up_seconds = 120
+ramp_down_seconds = 120
+
+[stress_tests]
+# 压力测试配置
+[stress_tests.high_concurrency]
+# 高并发测试
+max_concurrent_users = 1000
+ramp_up_seconds = 300
+sustained_duration_seconds = 600
+ramp_down_seconds = 300
+
+[stress_tests.long_duration]
+# 长时间运行测试
+duration_hours = 24
+concurrent_users = 100
+check_interval_seconds = 300
+
+[stability_tests]
+# 稳定性测试配置
+[stability_tests.memory_leak]
+# 内存泄漏测试
+duration_hours = 12
+memory_check_interval_seconds = 60
+max_memory_growth_percent = 10
+
+[stability_tests.resource_usage]
+# 资源使用测试
+duration_hours = 8
+cpu_threshold_percent = 80
+memory_threshold_percent = 85
+disk_io_threshold_mbps = 100
+
+[concurrency_tests]
+# 并发测试配置
+[concurrency_tests.thread_safety]
+# 线程安全测试
+num_threads = [1, 2, 4, 8, 16, 32, 64]
+operations_per_thread = 10000
+shared_resource_contention = true
+
+[concurrency_tests.lock_contention]
+# 锁竞争测试
+lock_types = ["mutex", "rwlock", "atomic", "lockfree"]
+contention_levels = ["low", "medium", "high", "extreme"]
+
+[spike_tests]
+# 峰值测试配置
+[spike_tests.sudden_load]
+# 突发负载测试
+base_load_users = 50
+spike_load_users = 500
+spike_duration_seconds = 60
+spike_frequency_minutes = 5
+
+[spike_tests.recovery]
+# 恢复测试
+overload_duration_seconds = 120
+recovery_timeout_seconds = 300
+performance_degradation_threshold_percent = 50
+
+[monitoring]
+# 监控配置
+[monitoring.metrics]
+# 指标收集
+collect_system_metrics = true
+collect_application_metrics = true
+collect_custom_metrics = true
+metrics_interval_seconds = 1
+
+[monitoring.thresholds]
+# 性能阈值
+max_response_time_ms = 1000
+max_error_rate_percent = 1
+max_cpu_usage_percent = 80
+max_memory_usage_percent = 85
+max_disk_io_mbps = 100
+
+[monitoring.alerts]
+# 告警配置
+enable_alerts = true
+alert_channels = ["console", "file", "email"]
+alert_thresholds = { cpu = 90, memory = 90, error_rate = 5 }
+
+[reporting]
+# 报告配置
+[reporting.formats]
+# 报告格式
+generate_html = true
+generate_json = true
+generate_csv = true
+generate_pdf = false
+
+[reporting.details]
+# 报告详情
+include_system_info = true
+include_performance_charts = true
+include_error_analysis = true
+include_recommendations = true
+
+[reporting.output]
+# 输出配置
+output_directory = "reports"
+timestamp_format = "%Y%m%d_%H%M%S"
+file_naming_pattern = "performance_test_{timestamp}"
+
+[data_generation]
+# 数据生成配置
+[data_generation.orders]
+# 订单数据生成
+count = 10000
+symbols = ["BTCUSDT", "ETHUSDT", "ADAUSDT", "DOTUSDT", "LINKUSDT", "UNIUSDT"]
+order_types = ["LIMIT", "MARKET", "STOP_LIMIT", "STOP_MARKET"]
+sides = ["BUY", "SELL"]
+time_in_force = ["GTC", "IOC", "FOK", "GTD"]
+
+[data_generation.trades]
+# 交易数据生成
+count = 5000
+symbols = ["BTCUSDT", "ETHUSDT", "ADAUSDT", "DOTUSDT", "LINKUSDT", "UNIUSDT"]
+trade_types = ["EXECUTED", "SETTLED", "FAILED"]
+
+[data_generation.market_data]
+# 市场数据生成
+count = 10000
+symbols = ["BTCUSDT", "ETHUSDT", "ADAUSDT", "DOTUSDT", "LINKUSDT", "UNIUSDT"]
+data_types = ["ticker", "orderbook", "trades", "kline"]
+
+[data_generation.users]
+# 用户数据生成
+count = 1000
+user_types = ["retail", "institutional", "market_maker"]
+kyc_statuses = ["PENDING", "VERIFIED", "REJECTED"]
+
+[tools]
+# 测试工具配置
+[tools.wrk]
+# wrk 配置
+threads = 12
+connections = 400
+duration = "30s"
+script = "scripts/wrk_script.lua"
+
+[tools.k6]
+# k6 配置
+scenarios = ["normal_load", "peak_load", "stress_test"]
+thresholds = { http_req_duration = "p(95)<500", http_req_failed = "rate<0.1" }
+
+[tools.criterion]
+# Criterion 配置
+iterations = 100
+warmup_iterations = 10
+measurement_time = "5s"
+noise_threshold = 0.01
+
+[environment]
+# 环境配置
+[environment.hardware]
+# 硬件配置
+cpu_cores = 8
+memory_gb = 16
+disk_type = "SSD"
+network_bandwidth_mbps = 1000
+
+[environment.software]
+# 软件配置
+os = "macOS"
+rust_version = "1.70.0"
+cargo_version = "1.70.0"
+dependencies = ["pricelevel", "tokio", "axum", "serde"]
+
+[environment.dependencies]
+# 依赖服务配置
+[dependencies.database]
+# 数据库配置
+scylladb_host = "localhost"
+scylladb_port = 9042
+clickhouse_host = "localhost"
+clickhouse_port = 8123
+redis_host = "localhost"
+redis_port = 6379
+
+[dependencies.message_queue]
+# 消息队列配置
+kafka_host = "localhost"
+kafka_port = 9092
+topics = ["orders", "trades", "market_data"]
+
+[dependencies.monitoring]
+# 监控配置
+prometheus_host = "localhost"
+prometheus_port = 9090
+grafana_host = "localhost"
+grafana_port = 3000
+jaeger_host = "localhost"
+jaeger_port = 16686
+

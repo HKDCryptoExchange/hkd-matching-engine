@@ -1,0 +1,85 @@
+[package]
+name = "core-engine"
+version = "0.1.0"
+edition = "2021"
+authors = ["Peak Pilot Team <team@peakpilot.com>"]
+description = "Peak Pilot Core Engine - High-performance matching engine"
+license = "MIT"
+
+[lib]
+name = "core_engine"
+path = "lib.rs"
+
+[dependencies]
+tracing = "0.1"
+uuid = { version = "1.18", features = ["v4", "v5", "serde"] }
+pricelevel = "0.4.2"
+dashmap = "6.1"
+serde_json = "1.0"
+serde = { version = "1.0", features = ["derive"] }
+tokio = { version = "1.0", features = ["full"] }
+crossbeam-channel = "0.5"
+bumpalo = "3.15"
+multiqueue2 = "0.1"
+sha2 = "0.10"
+blake3 = "1.5"
+rand = "0.8"
+crc32fast = "1.3"
+flate2 = "1.0"
+aes-gcm = "0.10"
+num_cpus = "1.0"
+toml = "0.8"
+rust_decimal = "1.33"
+rust_decimal_macros = "1.33"
+chrono = { version = "0.4", features = ["serde"] }
+redis = { version = "0.26", features = ["tokio-comp", "connection-manager"] }
+deadpool-redis = "0.16"
+bincode = "1.3"
+rayon = "1.10"  # Parallel processing
+axum = { version = "0.6", features = ["ws"] }
+tower = "0.4"
+tower-http = { version = "0.5", features = ["cors", "trace"] }
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+futures = "0.3"  # For WebSocket stream handling
+ethers = { version = "2.0", features = ["ws", "ipc"] }  # EVM integration
+hex = "0.4"  # Hex encoding/decoding for EVM data
+
+[dev-dependencies]
+criterion = { version = "0.7", features = ["html_reports"] }
+# 性能测试工具
+tokio-test = "0.4"
+# 基准测试
+bencher = "0.1"
+# WebSocket client for integration tests
+tokio-tungstenite = "0.21"
+# 内存分析
+dhat = "0.3"
+# 性能分析 (temporarily disabled due to compilation issues)
+# perf-event = "0.4"
+# 统计工具
+statistical = "0.1"
+
+[[bench]]
+name = "benches"
+path = "benches/mod.rs"
+harness = false
+
+[[bin]]
+name = "stress_test"
+path = "src/bin/stress_test.rs"
+
+[[bin]]
+name = "enhanced_orderbook_demo"
+path = "src/bin/enhanced_orderbook_demo.rs"
+
+[[bin]]
+name = "simple_test"
+path = "src/bin/simple_test.rs"
+
+[[bin]]
+name = "batch_test"
+path = "src/bin/batch_test.rs"
+
+[[bin]]
+name = "server"
+path = "src/bin/server.rs"

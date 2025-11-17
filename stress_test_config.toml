@@ -1,0 +1,149 @@
+# Peak Pilot Core Engine 压力测试配置文件
+
+[general]
+# 测试名称
+test_name = "Peak Pilot Core Engine Stress Test"
+# 测试版本
+test_version = "1.0.0"
+# 测试环境
+test_environment = "development"
+# 测试描述
+test_description = "Comprehensive stress testing for Peak Pilot Core Engine"
+
+[scenarios]
+# 测试场景配置
+[scenarios.high_concurrency]
+# 高并发用户场景
+name = "高并发用户场景"
+description = "模拟大量用户同时进行交易操作"
+enabled = true
+duration_seconds = 300
+warmup_seconds = 30
+cooldown_seconds = 30
+
+[scenarios.order_flood]
+# 订单洪峰场景
+name = "订单洪峰场景"
+description = "模拟市场剧烈波动时的订单洪峰"
+enabled = true
+duration_seconds = 600
+warmup_seconds = 60
+cooldown_seconds = 60
+
+[scenarios.long_running]
+# 长时间运行场景
+name = "长时间运行场景"
+description = "系统在持续高负载下长时间运行"
+enabled = true
+duration_seconds = 3600
+warmup_seconds = 300
+cooldown_seconds = 300
+
+[scenarios.fault_recovery]
+# 故障恢复场景
+name = "故障恢复场景"
+description = "测试系统在故障情况下的表现和恢复能力"
+enabled = true
+duration_seconds = 1800
+warmup_seconds = 60
+cooldown_seconds = 60
+
+[load_generator]
+# 负载生成器配置
+[load_generator.high_concurrency]
+concurrent_users = 1000
+operations_per_second = 10.0
+load_pattern = "LinearGrowth"
+start_users = 100
+end_users = 1000
+
+[load_generator.order_flood]
+concurrent_users = 500
+operations_per_second = 100.0
+load_pattern = "BurstLoad"
+burst_duration = 60
+burst_interval = 120
+
+[load_generator.long_running]
+concurrent_users = 200
+operations_per_second = 5.0
+load_pattern = "Constant"
+
+[load_generator.fault_recovery]
+concurrent_users = 100
+operations_per_second = 20.0
+load_pattern = "Constant"
+
+[operation_distribution]
+# 操作类型分布
+order_creation = 0.3
+order_query = 0.2
+trade_query = 0.2
+market_data_query = 0.15
+orderbook_query = 0.15
+
+[monitoring]
+# 监控配置
+monitoring_interval = 5
+enable_system_monitoring = true
+enable_application_monitoring = true
+enable_business_monitoring = true
+data_retention_hours = 24
+
+[alert_thresholds]
+# 告警阈值
+cpu_usage_threshold = 80.0
+memory_usage_threshold = 85.0
+disk_usage_threshold = 90.0
+network_latency_threshold = 1000
+error_rate_threshold = 5.0
+response_time_threshold = 5000
+throughput_threshold = 100.0
+
+[fault_injection]
+# 故障注入配置
+enabled = true
+injection_interval = 300
+fault_duration = 60
+
+[fault_distribution]
+# 故障类型分布
+network_fault = 0.3
+database_fault = 0.2
+memory_fault = 0.15
+cpu_fault = 0.15
+disk_fault = 0.1
+service_fault = 0.1
+
+[severity_distribution]
+# 故障严重程度分布
+minor = 0.4
+moderate = 0.3
+severe = 0.2
+critical = 0.1
+
+[target_components]
+# 目标组件
+components = ["OrderProcessingService", "MatchingEngine", "Database", "MessageQueue", "NetworkLayer"]
+
+[success_criteria]
+# 成功标准
+max_error_rate = 1.0
+max_response_time_ms = 5000
+min_throughput = 100.0
+max_cpu_usage = 90.0
+max_memory_usage = 85.0
+max_recovery_time_seconds = 60
+
+[reporting]
+# 报告配置
+formats = ["Html", "Json", "Csv"]
+output_directory = "reports"
+include_charts = true
+include_detailed_data = true
+
+[environment]
+# 环境配置
+target_url = "http://localhost:8080"
+timeout_seconds = 30
+connection_pool_size = 100

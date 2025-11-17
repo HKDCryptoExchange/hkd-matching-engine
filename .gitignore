@@ -1,0 +1,62 @@
+# Rust
+/target/
+**/*.rs.bk
+*.pdb
+Cargo.lock
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Logs
+*.log
+logs/
+*.jtl
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Test outputs
+*.profdata
+*.gcda
+*.gcno
+
+# Benchmarks
+/benches/target/
+criterion/
+
+# Coverage
+tarpaulin-report.html
+cobertura.xml
+
+# Binary outputs
+*.exe
+*.dll
+*.so
+*.dylib
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Docker
+docker-compose.override.yml
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.bak
+*.swp
+
+# Performance test results
+jmeter-results/
+performance_results.json
